@@ -1,292 +1,324 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Summary Card</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Summary Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: 'Red Hat Display', sans-serif;
-      background: url("./pattern-background-mobile.svg"), linear-gradient(135deg, hsl(225, 100%, 94%) 0%, hsl(225, 100%, 98%) 100%);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+      body {
+        font-family: "Red Hat Display", sans-serif;
+        background:
+          url("./pattern-background-mobile.svg"),
+          linear-gradient(
+            135deg,
+            hsl(225, 100%, 94%) 0%,
+            hsl(225, 100%, 98%) 100%
+          );
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-    .card {
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 40px 80px rgba(56, 42, 233, 0.2);
-      overflow: hidden;
-      max-width: 450px;
-      width: 100%;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 50px 100px rgba(56, 42, 233, 0.25);
-    }
-
-    .hero-image {
-      width: 100%;
-      height: 220px;
-      background: linear-gradient(135deg, hsl(245, 75%, 52%) 0%, hsl(245, 83%, 68%) 100%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-illustration {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .content {
-      padding: 48px 40px 40px;
-      text-align: center;
-    }
-
-    .title {
-      font-size: 28px;
-      font-weight: 900;
-      color: hsl(223, 47%, 23%);
-      margin-bottom: 20px;
-      letter-spacing: -0.5px;
-    }
-
-    .description {
-      font-size: 16px;
-      font-weight: 500;
-      color: hsl(224, 23%, 55%);
-      line-height: 1.6;
-      margin-bottom: 32px;
-      padding: 0 8px;
-    }
-
-    .plan-container {
-      background: hsl(225, 100%, 98%);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      transition: background-color 0.3s ease;
-    }
-
-    .plan-container:hover {
-      background: hsl(225, 100%, 96%);
-    }
-
-    .plan-info {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .plan-icon {
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .plan-icon::before {
-      display: none;
-    }
-
-    .plan-details h3 {
-      font-size: 16px;
-      font-weight: 900;
-      color: hsl(223, 47%, 23%);
-      margin-bottom: 4px;
-    }
-
-    .plan-details p {
-      font-size: 16px;
-      font-weight: 500;
-      color: hsl(224, 23%, 55%);
-    }
-
-    .change-link {
-      color: hsl(245, 75%, 52%);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-      transition: color 0.3s ease, transform 0.2s ease;
-    }
-
-    .change-link:hover {
-      color: hsl(245, 83%, 68%);
-      text-decoration: none;
-      transform: scale(1.05);
-    }
-
-    .proceed-btn {
-      width: 100%;
-      background: linear-gradient(135deg, hsl(245, 75%, 52%) 0%, hsl(245, 83%, 68%) 100%);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 18px 24px;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      margin-bottom: 24px;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(56, 42, 233, 0.3);
-    }
-
-    .proceed-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 40px rgba(56, 42, 233, 0.4);
-      background: linear-gradient(135deg, hsl(245, 83%, 68%) 0%, hsl(245, 75%, 52%) 100%);
-    }
-
-    .proceed-btn:active {
-      transform: translateY(0px);
-      box-shadow: 0 8px 20px rgba(56, 42, 233, 0.3);
-    }
-
-    .cancel-btn {
-      background: none;
-      border: none;
-      color: hsl(224, 23%, 55%);
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: color 0.3s ease, transform 0.2s ease;
-    }
-
-    .cancel-btn:hover {
-      color: hsl(223, 47%, 23%);
-      transform: scale(1.05);
-    }
-
-
-    /* Mobile responsiveness */
-    @media (max-width: 480px) {
       .card {
-        max-width: 100%;
-        border-radius: 16px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 40px 80px rgba(56, 42, 233, 0.2);
+        overflow: hidden;
+        max-width: 450px;
+        width: 100%;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 50px 100px rgba(56, 42, 233, 0.25);
       }
 
       .hero-image {
-        height: 180px;
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(
+          135deg,
+          hsl(245, 75%, 52%) 0%,
+          hsl(245, 83%, 68%) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-illustration {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .content {
-        padding: 32px 24px 32px;
+        padding: 48px 40px 40px;
+        text-align: center;
       }
 
       .title {
-        font-size: 24px;
-        margin-bottom: 16px;
+        font-size: 28px;
+        font-weight: 900;
+        color: hsl(223, 47%, 23%);
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
       }
 
       .description {
-        font-size: 15px;
-        margin-bottom: 24px;
-        padding: 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: hsl(224, 23%, 55%);
+        line-height: 1.6;
+        margin-bottom: 32px;
+        padding: 0 8px;
       }
 
       .plan-container {
-        padding: 20px 16px;
-        margin-bottom: 24px;
+        background: hsl(225, 100%, 98%);
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+        transition: background-color 0.3s ease;
+      }
+
+      .plan-container:hover {
+        background: hsl(225, 100%, 96%);
       }
 
       .plan-info {
-        gap: 16px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
       }
 
       .plan-icon {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .plan-icon::before {
+        display: none;
       }
 
       .plan-details h3 {
-        font-size: 15px;
+        font-size: 16px;
+        font-weight: 900;
+        color: hsl(223, 47%, 23%);
+        margin-bottom: 4px;
       }
 
       .plan-details p {
-        font-size: 15px;
+        font-size: 16px;
+        font-weight: 500;
+        color: hsl(224, 23%, 55%);
       }
 
       .change-link {
-        font-size: 13px;
+        color: hsl(245, 75%, 52%);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+        transition:
+          color 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .change-link:hover {
+        color: hsl(245, 83%, 68%);
+        text-decoration: none;
+        transform: scale(1.05);
       }
 
       .proceed-btn {
-        padding: 16px 20px;
-        margin-bottom: 20px;
+        width: 100%;
+        background: linear-gradient(
+          135deg,
+          hsl(245, 75%, 52%) 0%,
+          hsl(245, 83%, 68%) 100%
+        );
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 18px 24px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        margin-bottom: 24px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(56, 42, 233, 0.3);
       }
 
-      .attribution {
-        position: relative;
-        bottom: auto;
-        transform: none;
-        margin-top: 20px;
+      .proceed-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(56, 42, 233, 0.4);
+        background: linear-gradient(
+          135deg,
+          hsl(245, 83%, 68%) 0%,
+          hsl(245, 75%, 52%) 100%
+        );
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="hero-image">
-      <div class="hero-illustration">
-       	  <img src="./illustration-hero.svg" alt="hero">  
-      </div>
-    </div>
-    
-    <div class="content">
-      <h1 class="title">Order Summary</h1>
-      <p class="description">
-        You can now listen to millions of songs, audiobooks, and podcasts on any device anywhere you like!
-      </p>
-      
-      <div class="plan-container">
-        <div class="plan-info">
-          <div class="plan-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48">
-            <g fill="none" fill-rule="evenodd">
-              <circle cx="24" cy="24" r="24" fill="#DFE6FB"/>
-              <path fill="#717FA6" fill-rule="nonzero" d="M32.574 15.198a.81.81 0 00-.646-.19L20.581 16.63a.81.81 0 00-.696.803V26.934a3.232 3.232 0 00-1.632-.44A3.257 3.257 0 0015 29.747 3.257 3.257 0 0018.253 33a3.257 3.257 0 003.253-3.253v-8.37l9.726-1.39v5.327a3.232 3.232 0 00-1.631-.441 3.257 3.257 0 00-3.254 3.253 3.257 3.257 0 003.254 3.253 3.257 3.257 0 003.253-3.253V15.81a.81.81 0 00-.28-.613z"/>
-            </g>
-          </svg>
-        </div>
-          <div class="plan-details">
-            <h3>Annual Plan</h3>
-            <p>$59.99/year</p>
+
+      .proceed-btn:active {
+        transform: translateY(0px);
+        box-shadow: 0 8px 20px rgba(56, 42, 233, 0.3);
+      }
+
+      .cancel-btn {
+        background: none;
+        border: none;
+        color: hsl(224, 23%, 55%);
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition:
+          color 0.3s ease,
+          transform 0.2s ease;
+      }
+
+      .cancel-btn:hover {
+        color: hsl(223, 47%, 23%);
+        transform: scale(1.05);
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 480px) {
+        .card {
+          max-width: 100%;
+          border-radius: 16px;
+        }
+
+        .hero-image {
+          height: 180px;
+        }
+
+        .content {
+          padding: 32px 24px 32px;
+        }
+
+        .title {
+          font-size: 24px;
+          margin-bottom: 16px;
+        }
+
+        .description {
+          font-size: 15px;
+          margin-bottom: 24px;
+          padding: 0;
+        }
+
+        .plan-container {
+          padding: 20px 16px;
+          margin-bottom: 24px;
+        }
+
+        .plan-info {
+          gap: 16px;
+        }
+
+        .plan-icon {
+          width: 40px;
+          height: 40px;
+        }
+
+        .plan-details h3 {
+          font-size: 15px;
+        }
+
+        .plan-details p {
+          font-size: 15px;
+        }
+
+        .change-link {
+          font-size: 13px;
+        }
+
+        .proceed-btn {
+          padding: 16px 20px;
+          margin-bottom: 20px;
+        }
+
+        .attribution {
+          position: relative;
+          bottom: auto;
+          transform: none;
+          margin-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <div class="hero-image">
+          <div class="hero-illustration">
+            <img src="./illustration-hero.svg" alt="hero" />
           </div>
         </div>
-        <a href="#" class="change-link">Change</a>
-      </div>
-      
-      <button class="proceed-btn">Proceed to Payment</button>
-      <button class="cancel-btn">Cancel Order</button>
-    </div>
-  </div>
 
-</body>
+        <div class="content">
+          <h1 class="title">Order Summary</h1>
+          <p class="description">
+            You can now listen to millions of songs, audiobooks, and podcasts on
+            any device anywhere you like!
+          </p>
+
+          <div class="plan-container">
+            <div class="plan-info">
+              <div class="plan-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                  <g fill="none" fill-rule="evenodd">
+                    <circle cx="24" cy="24" r="24" fill="#DFE6FB" />
+                    <path
+                      fill="#717FA6"
+                      fill-rule="nonzero"
+                      d="M32.574 15.198a.81.81 0 00-.646-.19L20.581 16.63a.81.81 0 00-.696.803V26.934a3.232 3.232 0 00-1.632-.44A3.257 3.257 0 0015 29.747 3.257 3.257 0 0018.253 33a3.257 3.257 0 003.253-3.253v-8.37l9.726-1.39v5.327a3.232 3.232 0 00-1.631-.441 3.257 3.257 0 00-3.254 3.253 3.257 3.257 0 003.254 3.253 3.257 3.257 0 003.253-3.253V15.81a.81.81 0 00-.28-.613z"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="plan-details">
+                <h3>Annual Plan</h3>
+                <p>$59.99/year</p>
+              </div>
+            </div>
+            <a href="#" class="change-link">Change</a>
+          </div>
+
+          <button class="proceed-btn">Proceed to Payment</button>
+          <button class="cancel-btn">Cancel Order</button>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
