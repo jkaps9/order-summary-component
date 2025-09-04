@@ -39,6 +39,10 @@
         width: 90%;
       }
 
+      img {
+	      max-width:100%;
+      }
+
       .card {
         background: white;
         border-radius: 1rem;
@@ -114,22 +118,14 @@
       }
 
       .plan-info {
-        display: flex;
-        align-items: center;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
         gap: 20px;
       }
 
       .plan-icon {
         width: 48px;
         height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .plan-icon::before {
-        display: none;
       }
 
       .plan-details h3 {
@@ -242,12 +238,16 @@
         }
 
         .plan-info {
-          gap: 16px;
+          gap: 2rem;
         }
 
         .plan-icon {
           width: 40px;
           height: 40px;
+
+	  svg{
+		  width: auto;
+	  }
         }
 
         .plan-details h3 {
